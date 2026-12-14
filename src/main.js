@@ -45,6 +45,9 @@ document.body.appendChild(soundBtn);
 
 function renderScene(name) {
   appState.currentScene = name;
+  if (name !== 'wrapped') {
+    audio.stopWrappedSong(false);
+  }
   appRoot.innerHTML = '';
 
   if (name === 'envelope') {

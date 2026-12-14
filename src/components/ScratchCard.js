@@ -5,9 +5,14 @@ export function createScratchCard({ config, isAlreadyRevealed = false, onReveal 
   const wrapper = document.createElement('div');
   wrapper.className = 'scratch-box';
 
+  const stageAspectClass = config.aspect === 'landscape' ? 'scratch-stage--landscape' : '';
+  const noteMarkup = config.revealNote
+    ? `<div class="scratch-reveal-note" id="scratch-reveal-note" ${isAlreadyRevealed ? '' : 'hidden'}>${config.revealNote}</div>`
+    : '';
+
   wrapper.innerHTML = `
     <p class="section-kicker">${config.prompt}</p>
-    <div class="scratch-stage">
+    <div class="scratch-stage ${stageAspectClass}">
       <img src="${config.revealImage}" alt="${config.revealBadge}" />
       <canvas class="scratch-canvas ${isAlreadyRevealed ? 'is-cleared' : ''}"></canvas>
     </div>
@@ -19,9 +24,7 @@ export function createScratchCard({ config, isAlreadyRevealed = false, onReveal 
         ${isAlreadyRevealed ? 'Revealed ✓' : 'Quick Reveal ✨'}
       </button>
     </div>
-    <div class="scratch-reveal-note" id="scratch-reveal-note" ${isAlreadyRevealed ? '' : 'hidden'}>
-      ${config.revealNote}
-    </div>
+    ${noteMarkup}
   `;
 
   const stage = wrapper.querySelector('.scratch-stage');
@@ -80,7 +83,7 @@ export function createScratchCard({ config, isAlreadyRevealed = false, onReveal 
     canvas.classList.add('is-cleared');
     statusPill.textContent = `✓ ${config.revealBadge}`;
     quickBtn.textContent = 'Revealed ✓';
-    noteEl.hidden = false;
+    if (noteEl) noteEl.hidden = false;
 
     audio.playScratchReveal();
     audio.vibrate([20, 20, 35]);

@@ -14,6 +14,14 @@ export function createWrappedScene({ onBackToMap }) {
   let currentSlide = 0;
   let noiseGuessed = false;
 
+  audio.unlock();
+  audio.startWrappedSong();
+
+  const handleBackToMap = () => {
+    audio.stopWrappedSong();
+    onBackToMap();
+  };
+
   const render = () => {
     const themeClass = `wrapped-theme--${currentSlide + 1}`;
     root.className = `wrapped-scene ${themeClass} scene-enter`;
@@ -196,8 +204,8 @@ export function createWrappedScene({ onBackToMap }) {
   };
 
   const wireEvents = () => {
-    root.querySelector('#wrapped-map-btn')?.addEventListener('click', onBackToMap);
-    root.querySelector('#wrapped-done-btn')?.addEventListener('click', onBackToMap);
+    root.querySelector('#wrapped-map-btn')?.addEventListener('click', handleBackToMap);
+    root.querySelector('#wrapped-done-btn')?.addEventListener('click', handleBackToMap);
 
     root.querySelector('#wrapped-prev-btn')?.addEventListener('click', () => {
       if (currentSlide > 0) {

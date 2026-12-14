@@ -1553,6 +1553,10 @@
   touch-action: none;
 }
 
+.scratch-stage--landscape {
+  aspect-ratio: 4 / 3;
+}
+
 .scratch-stage img {
   width: 100%;
   height: 100%;

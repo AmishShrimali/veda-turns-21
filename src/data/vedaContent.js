@@ -4,7 +4,6 @@ import gedasaurusAvatarImg from '../assets/gedasaurus-avatar.webp';
 import stationJodaImg from '../assets/station-joda.webp';
 import stationVizagParisImg from '../assets/station-vizag-paris.webp';
 import posterGedasaurusImg from '../assets/poster-gedasaurus.webp';
-import posterVisaParisImg from '../assets/poster-visa-paris.webp';
 import vedaStickerImg from '../assets/veda-sticker.webp';
 import vedaFrizzyImg from '../assets/veda-frizzy.webp';
 import vedaDiwaliImg from '../assets/veda-diwali.webp';
@@ -51,37 +50,25 @@ export const vedaContent = {
       number: '01',
       title: 'Joda Station',
       signText: 'JODA JN.',
-      badge: 'ODISHA · TIER-3 ROYALTY',
+      badge: 'ODISHA',
       teaser: 'Platform No. 21 — chai, trains & nonstop chaos',
       stampLabel: 'JODA CERTIFIED',
       stampColor: 'olive',
       image: stationJodaImg,
       trackProgress: 0.25,
       modalIntro:
-        'Next stop: Joda Junction! Check out the official Joda sticker, flip the Polaroid, and scratch the gold foil souvenir.',
+        'Next stop: Joda Junction! Check out the official Joda sticker and scratch the gold foil souvenir below.',
       stickerCard: {
         image: vedaStickerImg,
         badge: 'JODA EDITION STICKER',
         caption: 'Har jagah Gand masti'
       },
-      polaroids: [
-        {
-          id: 'joda-1',
-          image: stationJodaImg,
-          caption: 'Morning kulhad chai at Joda Jn.',
-          tilt: '-2deg',
-          tapeColor: 'marigold',
-          backTag: 'ODIA EXPRESS · STOP 01',
-          backTitle: 'Small-Town Royalty',
-          backBody:
-            'Living in Joda earned you permanent "Odia" teasing rights — yet somehow you run the whole friend group like a seasoned stationmaster.'
-        }
-      ],
+      polaroids: [],
       scratchCard: {
         prompt: 'Scratch off the gold foil to reveal your Joda zine poster',
         revealImage: posterGedasaurusImg,
         revealBadge: 'COLLECTOR ZINE #01 · GEDASAURAS',
-        revealNote: 'Aged like fine masala chai: wise, chaotic, and unstoppable at 21.'
+        revealNote: ''
       }
     },
     {
@@ -108,30 +95,19 @@ export const vedaContent = {
         stampBottom: 'VALID FOR VEDAMMA · 21'
       },
       modalIntro:
-        'Diplomatic clearance granted! Welcome to Visakhapatnam-Paris — zero customs fees for your day-ones.',
+        'Diplomatic clearance granted! Welcome to Visakhapatnam-Paris — check out the sticker and scratch the gold foil postcard below.',
       stickerCard: {
         image: vedaFrizzyImg,
         badge: 'PARIS FASHION WEEK',
         caption: 'Paris ke Fashionistas'
       },
-      polaroids: [
-        {
-          id: 'vizag-1',
-          image: stationVizagParisImg,
-          caption: 'Bay of Bengal × Champs-Élysées',
-          tilt: '-1.8deg',
-          tapeColor: 'vermilion',
-          backTag: 'EMBASSY FILE · 02',
-          backTitle: 'The Professor’s Prophecy',
-          backBody:
-            'One single lecture turned Visakhapatnam into Paris forever. Next time we visit, we are pulling up with full passport paperwork.'
-        }
-      ],
+      polaroids: [],
       scratchCard: {
-        prompt: 'Scratch the metallic ticket foil to unlock the Vizag-Paris print',
-        revealImage: posterVisaParisImg,
-        revealBadge: 'COLLECTOR ZINE #02 · VIZAG-PARIS',
-        revealNote: 'Coastline breeze, Parisian flair, and zero customs fees for your day-ones.'
+        prompt: 'Scratch off the gold foil to reveal your Vizag ✈ Paris postcard',
+        revealImage: stationVizagParisImg,
+        aspect: 'landscape',
+        revealBadge: 'VIZAG ✈ PARIS POSTCARD',
+        revealNote: ''
       }
     },
     {
@@ -154,9 +130,9 @@ export const vedaContent = {
           caption: 'Nautanki No. 1',
           tilt: '-2deg',
           tapeColor: 'vermilion',
-          backTag: 'CAMPUS ARCHIVE · AMISH',
-          backTitle: 'Nautanki No. 1',
-          backBody: 'Happy Birthday to the most annoying person on campus!! - Amish'
+          backTag: 'HEARTFELT NOTE · AMISH',
+          backTitle: 'Message from Amish:',
+          backBody: 'Happy Birthday to the most annoying person on campus!!'
         },
         {
           id: 'vault-onam',

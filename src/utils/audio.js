@@ -7,7 +7,11 @@ class AudioEngine {
     this.ctx = null;
     this.isMuted = false;
     this.isMelodyPlaying = false;
+    this.isWrappedPlaying = false;
+    this.activeBgTrack = null; // 'birthday' | 'wrapped' | null
+    this.lastFlowAudioUrl = null;
     this.melodyTimer = null;
+    this.wrappedTimer = null;
     this.flowAudioEl = null;
     this.listeners = new Set();
   }
@@ -18,7 +22,13 @@ class AudioEngine {
   }
 
   notify() {
-    this.listeners.forEach((fn) => fn({ isMuted: this.isMuted, isMelodyPlaying: this.isMelodyPlaying }));
+    this.listeners.forEach((fn) =>
+      fn({
+        isMuted: this.isMuted,
+        isMelodyPlaying: this.isMelodyPlaying,
+        isWrappedPlaying: this.isWrappedPlaying
+      })
+    );
   }
 
   ensureContext() {
@@ -54,7 +64,14 @@ class AudioEngine {
       this.flowAudioEl.muted = this.isMuted;
     }
     if (this.isMuted) {
+      const savedTrack = this.activeBgTrack;
       this.stopBirthdayMelody(false);
+      this.stopWrappedSong(false);
+      this.activeBgTrack = savedTrack;
+    } else if (this.activeBgTrack === 'birthday') {
+      this.startBirthdayMelody(this.lastFlowAudioUrl);
+    } else if (this.activeBgTrack === 'wrapped') {
+      this.startWrappedSong();
     }
     this.notify();
     return this.isMuted;
@@ -168,8 +185,12 @@ class AudioEngine {
   }
 
   startBirthdayMelody(flowAudioUrl = null) {
+    this.stopWrappedSong(false);
+    this.activeBgTrack = 'birthday';
+    this.lastFlowAudioUrl = flowAudioUrl;
     if (this.isMuted) return;
     this.stopBirthdayMelody(false);
+    this.activeBgTrack = 'birthday';
 
     if (flowAudioUrl) {
       try {
@@ -201,7 +222,6 @@ class AudioEngine {
     const tick = () => {
       if (!this.isMelodyPlaying || this.isMuted) return;
       const [freq, dur] = notes[step];
-      // Bell-like dual harmonic voice
       this.playTone(freq, dur * 0.92, { type: 'triangle', gain: 0.085 });
       this.playTone(freq * 2, dur * 0.55, { type: 'sine', gain: 0.025 });
 
@@ -215,6 +235,9 @@ class AudioEngine {
 
   stopBirthdayMelody(shouldNotify = true) {
     this.isMelodyPlaying = false;
+    if (this.activeBgTrack === 'birthday') {
+      this.activeBgTrack = null;
+    }
     if (this.melodyTimer) {
       window.clearTimeout(this.melodyTimer);
       this.melodyTimer = null;
@@ -222,6 +245,90 @@ class AudioEngine {
     if (this.flowAudioEl) {
       this.flowAudioEl.pause();
       this.flowAudioEl = null;
+    }
+    if (shouldNotify) this.notify();
+  }
+
+  /**
+   * Upbeat, warm Spotify-Wrapped-inspired synth-pop loop across all Wrapped slides.
+   * 32 eighth-note steps at ~120 BPM (250ms/step): Fmaj7 -> G6 -> Am7 -> Cmaj7.
+   */
+  startWrappedSong() {
+    this.stopBirthdayMelody(false);
+    this.stopWrappedSong(false);
+    this.activeBgTrack = 'wrapped';
+    if (this.isMuted) return;
+
+    this.isWrappedPlaying = true;
+    this.notify();
+
+    const chords = [
+      { bass: 174.61, tones: [349.23, 440.0, 523.25, 659.25] }, // Fmaj7
+      { bass: 196.0, tones: [392.0, 493.88, 587.33, 659.25] },  // G6
+      { bass: 220.0, tones: [440.0, 523.25, 659.25, 783.99] },  // Am7
+      { bass: 130.81, tones: [392.0, 493.88, 523.25, 659.25] }  // Cmaj7
+    ];
+
+    // Bright celebratory pluck melody across 32 steps
+    const melody = [
+      659.25, null, 783.99, 880.0, null, 783.99, 659.25, null,
+      783.99, null, 880.0, 987.77, null, 880.0, 783.99, 659.25,
+      880.0, null, 1046.5, 880.0, null, 783.99, 659.25, null,
+      783.99, 880.0, 1046.5, null, 987.77, null, 783.99, null
+    ];
+
+    let step = 0;
+    const stepMs = 245;
+
+    const tick = () => {
+      if (!this.isWrappedPlaying || this.isMuted) return;
+
+      const bar = Math.floor(step / 8);
+      const beatInBar = step % 8;
+      const chord = chords[bar];
+
+      // Soft warm kick thump on beats 1 & 3 (steps 0 and 4)
+      if (beatInBar === 0 || beatInBar === 4) {
+        this.playTone(115, 0.14, { type: 'sine', gain: 0.14, slideTo: 52 });
+      }
+      // Gentle upbeat shaker pulse on off-beats
+      if (beatInBar % 2 === 1) {
+        this.playNoiseBurst(0.04, { filterFreq: 4200, gain: 0.025 });
+      }
+
+      // Bouncing bassline on downbeat + syncopated step 3 & 6
+      if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) {
+        this.playTone(chord.bass, 0.24, { type: 'triangle', gain: 0.09 });
+      }
+
+      // Warm electric-piano pad chord on bar start and beat 2.5
+      if (beatInBar === 0 || beatInBar === 3) {
+        chord.tones.forEach((f, idx) => {
+          this.playTone(f, 0.55, { type: 'sine', gain: 0.028, delay: idx * 0.012 });
+        });
+      }
+
+      // Lead sparkle note
+      const lead = melody[step];
+      if (lead) {
+        this.playTone(lead, 0.22, { type: 'triangle', gain: 0.075 });
+      }
+
+      step = (step + 1) % 32;
+      this.wrappedTimer = window.setTimeout(tick, stepMs);
+    };
+
+    tick();
+  }
+
+  stopWrappedSong(shouldNotify = true) {
+    this.isWrappedPlaying = false;
+    if (this.activeBgTrack === 'wrapped') {
+      this.activeBgTrack = null;
+    }
+    if (this.wrappedTimer) {
+      window.clearTimeout(this.wrappedTimer);
+      this.wrappedTimer = null;
     }
     if (shouldNotify) this.notify();
   }

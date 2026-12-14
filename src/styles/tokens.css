@@ -1,0 +1,38 @@
+:root {
+  /* Tactile Archival Paper & Editorial Ink Palette */
+  --paper: #fbf6ec;
+  --paper-warm: #f2e5ce;
+  --paper-card: #fffdf8;
+  --table-bg: #e7dac2;
+
+  --ink: #1f1a17;
+  --ink-muted: #5b4f47;
+  --ink-soft: rgba(31, 26, 23, 0.14);
+
+  /* Signature Storybook & Zine Accents */
+  --vermilion: #e04f33;
+  --vermilion-dark: #b9361d;
+  --marigold: #f4b400;
+  --marigold-soft: #fde293;
+  --teal: #0d8a7e;
+  --teal-soft: #bce3de;
+  --olive: #3e6b48;
+  --olive-soft: #cfe3d1;
+  --blush: #f6c7b6;
+  --sky: #d5e9f0;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-board: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  /* Hard-Inked Tactile Shadows & Radii */
+  --border-ink: 2.5px solid var(--ink);
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-hard-sm: 2.5px solid var(--ink);
+  --shadow-pop: 6px 6px 0 var(--ink);
+
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
